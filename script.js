@@ -526,7 +526,7 @@
     
 // ===== LEGEND BACKGROUND MUSIC =====
 
-const backgroundMusic = new Audio("./legend_balayya.mp3");
+const backgroundMusic = new Audio("./legend_balayya(2).mp3");
 
 backgroundMusic.loop = true;
 backgroundMusic.volume = 0.35;
