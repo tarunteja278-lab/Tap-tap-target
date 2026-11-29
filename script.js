@@ -523,52 +523,77 @@
         target.style.top = p.y + "px";
       });
     }
-    
-// ===== LEGEND BACKGROUND MUSIC =====
+  });
 
-const backgroundMusic = new Audio("./legend_balayya(2).mp3");
+  // ===== LEGEND BACKGROUND MUSIC =====
 
-backgroundMusic.loop = true;
-backgroundMusic.volume = 0.35;
-backgroundMusic.preload = "auto";
+  const backgroundMusic =
+    new Audio("./legend_balayya(2).mp3");
 
-const musicButton = document.createElement("button");
+  backgroundMusic.loop = true;
+  backgroundMusic.volume = 0.35;
+  backgroundMusic.preload = "auto";
 
-musicButton.textContent = "♫ MUSIC OFF";
+  const musicButton = document.createElement("button");
 
-Object.assign(musicButton.style, {
-  position: "fixed",
-  bottom: "20px",
-  right: "15px",
-  zIndex: "99999",
-  padding: "12px 18px",
-  borderRadius: "25px",
-  border: "2px solid #00eaff",
-  background: "#17152e",
-  color: "#00eaff",
-  fontWeight: "bold",
-  fontSize: "14px",
-  boxShadow: "0 0 15px #00eaff"
-});
+  musicButton.type = "button";
+  musicButton.textContent = "♫ MUSIC OFF";
 
-document.body.appendChild(musicButton);
+  Object.assign(musicButton.style, {
+    position: "fixed",
+    bottom: "20px",
+    right: "15px",
+    zIndex: "99999",
+    padding: "12px 18px",
+    borderRadius: "25px",
+    border: "2px solid #00eaff",
+    background: "#17152e",
+    color: "#00eaff",
+    fontWeight: "bold",
+    fontSize: "14px",
+    boxShadow: "0 0 15px #00eaff",
+    cursor: "pointer"
+  });
 
-let musicPlaying = false;
+  document.body.appendChild(musicButton);
 
-musicButton.addEventListener("click", async () => {
-  if (!musicPlaying) {
-    try {
-      await backgroundMusic.play();
-      musicPlaying = true;
-      musicButton.textContent = "♫ MUSIC ON";
-    } catch (error) {
-      console.log("Music playback failed:", error);
+  let musicPlaying = false;
+
+  musicButton.addEventListener("click", async () => {
+    if (!musicPlaying) {
+      try {
+        await backgroundMusic.play();
+
+        musicPlaying = true;
+        musicButton.textContent = "♫ MUSIC ON";
+
+      } catch (error) {
+        console.error("Music playback failed:", error);
+        musicButton.textContent = "♫ TAP TO RETRY";
+      }
+
+    } else {
+      backgroundMusic.pause();
+
+      musicPlaying = false;
+      musicButton.textContent = "♫ MUSIC OFF";
     }
-  } else {
-    backgroundMusic.pause();
-    musicPlaying = false;
-    musicButton.textContent = "♫ MUSIC OFF";
-  }
-});
-    
-      
+  });
+
+  backgroundMusic.addEventListener("error", () => {
+    console.error(
+      "Could not load Legend music. Check the MP3 filename."
+    );
+
+    musicButton.textContent = "♫ MUSIC FILE ERROR";
+  });
+
+  // INITIAL DISPLAY
+  renderLeaderboard();
+  updateStats();
+
+})();
+ 
+
+            
+        
