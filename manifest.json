@@ -1,17 +1,24 @@
+
 {
-  "name": "Tap the Target",
+  "name": "Tap the Target - Neon Arena",
   "short_name": "Tap Target",
-  "description": "A fun tap-the-target game",
+  "description": "A neon arcade target tapping game with multiple targets, difficulty levels, power-ups and leaderboard.",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#07142f",
-  "theme_color": "#168cff",
   "orientation": "portrait",
+  "background_color": "#080b1d",
+  "theme_color": "#11172f",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
   "icons": [
     {
       "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
