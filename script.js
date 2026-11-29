@@ -523,6 +523,120 @@
         target.style.top = p.y + "px";
       });
     }
+    
+// ===== BACKGROUND MUSIC =====
+
+let musicContext;
+let musicTimer = null;
+let musicStep = 0;
+
+const musicNotes = [
+  261.63, 329.63, 392.00, 523.25,
+  392.00, 329.63, 293.66, 392.00,
+  440.00, 523.25, 392.00, 329.63,
+  293.66, 349.23, 440.00, 523.25
+];
+
+const musicButton = document.createElement("button");
+
+musicButton.textContent = "♫ Music: OFF";
+
+Object.assign(musicButton.style, {
+  position: "fixed",
+  bottom: "20px",
+  right: "15px",
+  zIndex: "9999",
+  padding: "12px 18px",
+  borderRadius: "25px",
+  border: "1px solid #00eaff",
+  background: "#17152e",
+  color: "#00eaff",
+  fontSize: "15px",
+  fontWeight: "bold",
+  cursor: "pointer",
+  boxShadow: "0 0 12px #00eaff"
+});
+
+document.body.appendChild(musicButton);
+
+function playMusicNote(frequency) {
+  if (!musicContext) return;
+
+  const oscillator = musicContext.createOscillator();
+  const gain = musicContext.createGain();
+
+  oscillator.type = "triangle";
+  oscillator.frequency.value = frequency;
+
+  gain.gain.setValueAtTime(
+    0.0001,
+    musicContext.currentTime
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.035,
+    musicContext.currentTime + 0.04
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.0001,
+    musicContext.currentTime + 0.22
+  );
+
+  oscillator.connect(gain);
+  gain.connect(musicContext.destination);
+
+  oscillator.start();
+  oscillator.stop(musicContext.currentTime + 0.23);
+}
+
+function startBackgroundMusic() {
+  const AudioContextClass =
+    window.AudioContext || window.webkitAudioContext;
+
+  if (!AudioContextClass) {
+    musicButton.textContent = "Music unsupported";
+    return;
+  }
+
+  if (!musicContext) {
+    musicContext = new AudioContextClass();
+  }
+
+  musicContext.resume().then(() => {
+    if (musicTimer) return;
+
+    musicButton.textContent = "♫ Music: ON";
+
+    musicTimer = setInterval(() => {
+      playMusicNote(musicNotes[musicStep]);
+
+      musicStep = (musicStep + 1) % musicNotes.length;
+    }, 260);
+  });
+}
+
+function stopBackgroundMusic() {
+  if (musicTimer) {
+    clearInterval(musicTimer);
+    musicTimer = null;
+  }
+
+  if (musicContext) {
+    musicContext.suspend();
+  }
+
+  musicButton.textContent = "♫ Music: OFF";
+}
+
+musicButton.addEventListener("click", () => {
+  if (musicTimer) {
+    stopBackgroundMusic();
+  } else {
+    startBackgroundMusic();
+  }
+});
+    
   });
 
   // INITIALIZE
