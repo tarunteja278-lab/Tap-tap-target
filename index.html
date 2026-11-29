@@ -1,151 +1,124 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tap the Target</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #07142f, #32105f);
-      color: white;
-      text-align: center;
-      padding: 20px;
-    }
-
-    h1 {
-      font-size: 40px;
-      margin: 10px 0;
-    }
-
-    .subtitle {
-      color: #ddd;
-      margin-bottom: 25px;
-    }
-
-    .stats {
-      max-width: 800px;
-      margin: auto;
-      display: flex;
-      justify-content: space-around;
-      background: rgba(255,255,255,0.08);
-      border: 2px solid #2389ff;
-      border-radius: 20px;
-      padding: 15px;
-    }
-
-    .stat {
-      font-size: 18px;
-    }
-
-    .number {
-      display: block;
-      font-size: 30px;
-      font-weight: bold;
-      margin-top: 5px;
-    }
-
-    #gameArea {
-      position: relative;
-      width: 100%;
-      max-width: 900px;
-      height: 450px;
-      margin: 25px auto;
-      border: 3px solid #168cff;
-      border-radius: 20px;
-      background: rgba(10, 30, 70, 0.8);
-      overflow: hidden;
-    }
-
-    #target {
-      position: absolute;
-      width: 65px;
-      height: 65px;
-      border-radius: 50%;
-      border: 5px solid white;
-      background: radial-gradient(
-        circle,
-        white 0 18%,
-        red 19% 40%,
-        white 41% 60%,
-        red 61% 100%
-      );
-      cursor: pointer;
-      box-shadow: 0 0 20px red;
-      display: none;
-      transition: left 0.15s, top 0.15s;
-    }
-
-    #startButton {
-      padding: 15px 60px;
-      font-size: 22px;
-      font-weight: bold;
-      border: none;
-      border-radius: 30px;
-      background: linear-gradient(90deg, #32e875, #168cff);
-      color: white;
-      cursor: pointer;
-    }
-
-    #startButton:active {
-      transform: scale(0.95);
-    }
-
-    .instructions {
-      max-width: 700px;
-      margin: 25px auto;
-      padding: 18px;
-      border: 2px solid #315fa0;
-      border-radius: 15px;
-      background: rgba(255,255,255,0.05);
-    }
-  </style>
+  <meta name="theme-color" content="#080b1d">
+  <meta name="description" content="Tap the Target - neon arcade challenge">
+  <title>Tap the Target | Neon Arena</title>
   <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">✦</span><span>TAP THE <b>TARGET</b></span></div>
+      <button class="sound-toggle" id="soundToggle">🔊 Sound ON</button>
+    </header>
 
-  <h1>🎯 Tap the Target</h1>
-  <p class="subtitle">Tap the target as fast as you can!</p>
+    <section class="hero">
+      <p class="eyebrow">NEON ARCADE • REFLEX CHALLENGE</p>
+      <h1>HIT THE <span>TARGET</span></h1>
+      <p class="subtitle">Fast fingers. Sharp focus. Beat your best.</p>
+    </section>
 
-  <div class="stats">
-    <div class="stat">
-      🏆 Score
-      <span class="number" id="score">0</span>
+    <section class="stats-panel">
+      <div class="stat"><span class="stat-label">SCORE</span><strong id="score">0</strong></div>
+      <div class="stat"><span class="stat-label">TIME LEFT</span><strong id="time">60<span class="unit">s</span></strong></div>
+      <div class="stat"><span class="stat-label">BEST</span><strong id="best">0</strong></div>
+      <div class="stat"><span class="stat-label">ACCURACY</span><strong id="accuracy">100%</strong></div>
+    </section>
+
+    <section class="game-card">
+      <div class="game-toolbar">
+        <div><span class="live-dot"></span><span id="statusText">READY TO PLAY</span></div>
+        <div class="difficulty-wrap">
+          <label for="difficulty">LEVEL</label>
+          <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="timer-track"><div id="timerBar"></div></div>
+
+      <div id="gameArea" class="game-area">
+        <div class="arena-hint" id="arenaHint">
+          <div class="hint-ring">◎</div>
+          <h2>READY?</h2>
+          <p>Choose your level and start the round.</p>
+        </div>
+      </div>
+
+      <div class="game-footer">
+        <span>🎯 Tap targets to score</span>
+        <span>⚡ Collect power-ups</span>
+      </div>
+    </section>
+
+    <div class="action-row">
+      <button id="startButton" class="primary-btn">▶ START GAME</button>
+      <button id="resetButton" class="secondary-btn" disabled>↻</button>
     </div>
 
-    <div class="stat">
-      ⏱️ Time
-      <span class="number" id="time">30</span>
+    <section class="powerup-info">
+      <div class="section-heading">
+        <div><p class="eyebrow">BOOST YOUR RUN</p><h2>POWER-UPS</h2></div>
+        <span class="small-note">Tap glowing orbs</span>
+      </div>
+
+      <div class="powerup-grid">
+        <div class="powerup">
+          <span class="power-icon time-icon">＋5</span>
+          <div><b>TIME BOOST</b><small>Gain 5 seconds</small></div>
+        </div>
+        <div class="powerup">
+          <span class="power-icon score-icon">★</span>
+          <div><b>DOUBLE SCORE</b><small>Bonus points</small></div>
+        </div>
+        <div class="powerup">
+          <span class="power-icon freeze-icon">❄</span>
+          <div><b>TIME FREEZE</b><small>Pause timer briefly</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="leaderboard">
+      <div class="section-heading">
+        <div><p class="eyebrow">TOP RUNS ON THIS DEVICE</p><h2>🏆 LEADERBOARD</h2></div>
+        <span class="small-note">LOCAL SCORES</span>
+      </div>
+      <ol id="leaderboardList" class="leaderboard-list">
+        <li class="empty-board">Play a round to claim the top spot.</li>
+      </ol>
+    </section>
+
+    <footer>NEON ARENA <span>•</span> BUILT FOR QUICK REFLEXES</footer>
+  </main>
+
+  <div id="gameOverModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-symbol">🏆</div>
+      <p class="eyebrow">ROUND COMPLETE</p>
+      <h2 id="gameOverTitle">GAME OVER</h2>
+      <p class="result-caption">Your final score</p>
+      <div id="finalScore" class="final-score">0</div>
+
+      <div class="result-stats">
+        <div><small>BEST SCORE</small><b id="finalBest">0</b></div>
+        <div><small>ACCURACY</small><b id="finalAccuracy">100%</b></div>
+        <div><small>HITS</small><b id="finalHits">0</b></div>
+      </div>
+
+      <button id="playAgainButton" class="primary-btn full-btn">↻ PLAY AGAIN</button>
+      <button id="closeModalButton" class="text-btn">Back to arena</button>
     </div>
-
-    <div class="stat">
-      👑 Best
-      <span class="number" id="best">0</span>
-    </div>
-  </div>
-
-  <div id="gameArea">
-    <button id="target">🎯</button>
-  </div>
-
-  <button id="startButton">▶ Start Game</button>
-
-  <div class="instructions">
-    <h3>💡 How to Play</h3>
-    <p>1️⃣ Tap the target</p>
-    <p>2️⃣ Earn points</p>
-    <p>3️⃣ Beat the 30-second timer!</p>
   </div>
 
   <script src="script.js"></script>
-
 </body>
-</html>
+  </html>
+  
